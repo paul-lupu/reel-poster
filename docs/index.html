@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reel Poster</title>
+<meta name="description" content="Reel Poster is a desktop app for publishing your own short videos to your TikTok, Instagram, X, Bluesky and Truth Social accounts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#151515,#ececec);--mute:light-dark(#5a5a5a,#a8a8a8);--rule:light-dark(#e2e2e2,#2c2c2c);--acc:light-dark(#c2185b,#ff6fa3)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter",system-ui,sans-serif;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:56px 20px 80px}
+.logo{width:72px;height:72px;border-radius:18px;background:linear-gradient(135deg,#ff4f8b,#7c5cff);display:grid;place-items:center;margin-bottom:20px}
+.logo::after{content:"";border-left:26px solid #fff;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:8px}
+h1{font-size:44px;line-height:1.05;margin:0 0 12px;font-weight:800}
+.lead{font-size:20px;color:var(--mute);margin:0 0 36px}
+h2{font-size:21px;margin:36px 0 8px;padding-top:24px;border-top:1px solid var(--rule)}
+ol,ul{padding-left:22px}li{margin:4px 0}
+a{color:var(--acc)}
+footer{margin-top:48px;color:var(--mute);font-size:14px}
+footer a{margin-right:16px}
+</style>
+</head>
+<body>
+<main>
+<div class="logo" aria-hidden="true"></div>
+<h1>Reel Poster</h1>
+<p class="lead">A desktop app for publishing your own short videos to your social media accounts from one place.</p>
+
+<h2>What it does</h2>
+<ul>
+<li>Connect your TikTok, Instagram, X, Bluesky and Truth Social accounts using each platform's official sign-in.</li>
+<li>Pick a video, write a caption (optionally a different one per platform) and choose which accounts to post to.</li>
+<li>Post right away or at a time you choose, and follow each upload's progress and result.</li>
+</ul>
+
+<h2>How it works</h2>
+<ol>
+<li>Sign in to each platform from the app and approve access.</li>
+<li>Choose a video and caption, and select your accounts.</li>
+<li>The app uploads the video through each platform's publishing API and shows a link to every published post.</li>
+</ol>
+
+<h2>Your data</h2>
+<p>Reel Poster runs on your own computer. It has no servers and collects no analytics. Account tokens are stored locally and encrypted, and your videos are sent only to the platforms you post to.</p>
+
+<footer>
+<a href="terms/">Terms of service</a><a href="privacy/">Privacy policy</a>
+<p>Reel Poster is an independent tool and is not affiliated with or endorsed by TikTok, Meta, X, Bluesky or Truth Social.</p>
+</footer>
+</main>
+</body>
+</html>

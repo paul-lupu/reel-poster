@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'" />
+  <title>Reel Poster</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="logo">▶</span> Reel Poster</div>
+    <nav>
+      <button class="tab active" data-tab="compose">New post</button>
+      <button class="tab" data-tab="queue">Queue <span id="queueBadge" class="badge hidden"></span></button>
+      <button class="tab" data-tab="accounts">Accounts</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ COMPOSE ============ -->
+    <section id="tab-compose" class="panel active">
+      <div class="grid2">
+        <div class="col">
+          <div class="card">
+            <h3>Video</h3>
+            <div id="videoBox" class="dropzone">
+              <div id="videoEmpty">
+                <button id="pickVideo" class="primary">Choose reel…</button>
+                <p class="muted">MP4 / MOV, vertical 9:16 recommended</p>
+              </div>
+              <div id="videoInfo" class="hidden"></div>
+            </div>
+            <div id="videoWarnings"></div>
+          </div>
+
+          <div class="card">
+            <h3>Caption</h3>
+            <textarea id="caption" rows="6" placeholder="Write a caption… #hashtags work everywhere"></textarea>
+            <div class="row between"><span class="muted small">Used for every platform unless you customize it below.</span><span id="captionCount" class="small muted"></span></div>
+            <details id="overridesBox">
+              <summary>Customize caption per platform</summary>
+              <div id="overrides"></div>
+            </details>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card">
+            <div class="row between"><h3>Post to</h3><span class="small"><a href="#" id="selectAll">all</a> · <a href="#" id="selectNone">none</a></span></div>
+            <div id="accountPicker"></div>
+          </div>
+
+          <div class="card">
+            <h3>When</h3>
+            <label class="radio"><input type="radio" name="when" value="now" checked /> Start now</label>
+            <label class="radio"><input type="radio" name="when" value="later" /> Start at <input type="datetime-local" id="startAt" /></label>
+            <div id="schedulePreview" class="preview"></div>
+            <button id="enqueue" class="primary big">Queue post</button>
+            <div id="composeMsg" class="msg"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUEUE ============ -->
+    <section id="tab-queue" class="panel">
+      <div class="row between">
+        <h2>Queue</h2>
+        <button id="clearFinished">Clear finished</button>
+      </div>
+      <div id="queue"></div>
+    </section>
+
+    <!-- ============ ACCOUNTS ============ -->
+    <section id="tab-accounts" class="panel">
+      <h2>Accounts</h2>
+      <div id="accountsWarn"></div>
+
+      <div class="card platform-card" data-platform="instagram">
+        <div class="pc-head"><span class="pbadge instagram">Instagram</span></div>
+        <div class="acc-list" data-list="instagram"></div>
+        <details class="add">
+          <summary>+ Add Instagram accounts</summary>
+          <p class="small muted">Instagram accounts need to be <b>Business or Creator</b> accounts linked to a <b>Facebook Page</b>.
+            Generate a user access token for your Meta app (e.g. in the Graph API Explorer) with
+            <code>instagram_basic, instagram_content_publish, pages_show_list, pages_read_engagement, business_management</code>
+            and paste it below. Every Instagram account linked to your Pages is imported. If you set the Meta App ID and Secret in Settings,
+            the token is exchanged for long-lived Page tokens that don't expire.</p>
+          <textarea data-field="token" rows="3" placeholder="Facebook user access token (or Page token)"></textarea>
+          <input data-field="igUserId" placeholder="Instagram user ID (optional, only to add one specific account)" />
+          <button class="primary" data-connect="instagram">Import accounts</button>
+        </details>
+      </div>
+
+      <div class="card platform-card" data-platform="tiktok">
+        <div class="pc-head"><span class="pbadge tiktok">TikTok</span></div>
+        <div class="acc-list" data-list="tiktok"></div>
+        <details class="add">
+          <summary>+ Add TikTok account</summary>
+          <p class="small muted">Opens TikTok in your browser to authorize. To add several accounts, sign in to the next account in your
+            browser before clicking again. Needs a TikTok developer app with Login Kit (Desktop) + Content Posting API (Direct Post) — see Settings.</p>
+          <button class="primary" data-connect="tiktok">Connect TikTok account</button>
+        </details>
+      </div>
+
+      <div class="card platform-card" data-platform="x">
+        <div class="pc-head"><span class="pbadge x">X</span></div>
+        <div class="acc-list" data-list="x"></div>
+        <details class="add">
+          <summary>+ Add X account</summary>
+          <p class="small muted">Opens X in your browser to authorize. To add several accounts, switch to the next account on x.com first.</p>
+          <button class="primary" data-connect="x">Connect X account</button>
+        </details>
+      </div>
+
+      <div class="card platform-card" data-platform="bluesky">
+        <div class="pc-head"><span class="pbadge bluesky">Bluesky</span></div>
+        <div class="acc-list" data-list="bluesky"></div>
+        <details class="add">
+          <summary>+ Add Bluesky account</summary>
+          <p class="small muted">Use an <b>app password</b> (Bluesky → Settings → Privacy and security → App passwords), not your main password.</p>
+          <input data-field="handle" placeholder="handle, e.g. you.bsky.social" />
+          <input data-field="appPassword" type="password" placeholder="app password (xxxx-xxxx-xxxx-xxxx)" />
+          <input data-field="service" placeholder="PDS / service URL (default https://bsky.social)" />
+          <button class="primary" data-connect="bluesky">Add account</button>
+        </details>
+      </div>
+
+      <div class="card platform-card" data-platform="truthsocial">
+        <div class="pc-head"><span class="pbadge truthsocial">Truth Social</span></div>
+        <div class="acc-list" data-list="truthsocial"></div>
+        <details class="add">
+          <summary>+ Add Truth Social account</summary>
+          <p class="small muted">Truth Social has no official developer API; this uses its Mastodon-compatible API with your own account's
+            access token. To find it: sign in at truthsocial.com, open the browser dev tools → Network, click any request to
+            <code>/api/</code> and copy the value after <code>Authorization: Bearer</code>. Treat it like a password. Truth Social may block
+            or change this at any time. Also works with any Mastodon server (change the server URL).</p>
+          <input data-field="server" placeholder="Server URL (default https://truthsocial.com)" />
+          <input data-field="token" type="password" placeholder="Access token" />
+          <button class="primary" data-connect="truthsocial">Add account</button>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section id="tab-settings" class="panel">
+      <h2>Settings</h2>
+      <div class="grid2">
+        <div class="col">
+          <div class="card">
+            <h3>Staggering</h3>
+            <p class="small muted">Posts to several accounts on the <b>same platform</b> are spaced by a random gap in this range
+              (different platforms post in parallel). The account order is shuffled for every post.</p>
+            <div class="row">
+              <label>Min gap (min) <input type="number" min="0" id="s-gapMinMinutes" /></label>
+              <label>Max gap (min) <input type="number" min="0" id="s-gapMaxMinutes" /></label>
+            </div>
+            <label class="check"><input type="checkbox" id="s-closeToTray" /> Keep running in the background when the window is closed and posts are queued</label>
+          </div>
+
+          <div class="card">
+            <h3>OAuth callback</h3>
+            <label>Local callback port <input type="number" id="s-oauthPort" /></label>
+            <p class="small muted">Register these exact redirect URIs in your developer apps:</p>
+            <div class="copyrow"><span>X:</span> <code id="ru-x"></code></div>
+            <div class="copyrow"><span>TikTok:</span> <code id="ru-tiktok"></code></div>
+          </div>
+          <div id="encStatus" class="small muted"></div>
+        </div>
+
+        <div class="col">
+          <div class="card">
+            <h3>X developer app</h3>
+            <p class="small muted">developer.x.com → your app → User authentication settings: OAuth 2.0, type "Native App" (public) or "Web App"
+              (confidential, then also paste the secret), permissions <b>Read and write</b>, callback URI above.</p>
+            <label>Client ID <input id="s-xClientId" /></label>
+            <label>Client Secret <span class="muted small" id="has-xClientSecret"></span><input id="s-xClientSecret" type="password" placeholder="leave blank to keep" /></label>
+            <label>Scopes <input id="s-xScopes" /></label>
+          </div>
+
+          <div class="card">
+            <h3>TikTok developer app</h3>
+            <p class="small muted">developers.tiktok.com → app with Login Kit (platform: Desktop, redirect URI above) and Content Posting API
+              with Direct Post enabled; scopes user.info.basic, video.publish, video.upload. Until TikTok audits the app, posts can only be private.</p>
+            <label>Client Key <input id="s-tiktokClientKey" /></label>
+            <label>Client Secret <span class="muted small" id="has-tiktokClientSecret"></span><input id="s-tiktokClientSecret" type="password" placeholder="leave blank to keep" /></label>
+          </div>
+
+          <div class="card">
+            <h3>Meta app (Instagram) — optional</h3>
+            <p class="small muted">Used only to turn pasted short-lived tokens into long-lived ones on import.</p>
+            <label>App ID <input id="s-metaAppId" /></label>
+            <label>App Secret <span class="muted small" id="has-metaAppSecret"></span><input id="s-metaAppSecret" type="password" placeholder="leave blank to keep" /></label>
+          </div>
+          <button id="saveSettings" class="primary">Save settings</button>
+          <span id="settingsMsg" class="msg"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="renderer.js"></script>
+</body>
+</html>

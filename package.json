@@ -1,0 +1,22 @@
+{
+  "name": "reel-poster",
+  "version": "0.1.0",
+  "description": "Desktop app to cross-post reels to Instagram, TikTok, X, Bluesky and Truth Social with staggered timing",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/scheduler.test.js && node test/platforms.test.js",
+    "dist": "electron-builder --linux AppImage"
+  },
+  "build": {
+    "appId": "local.reelposter",
+    "productName": "Reel Poster",
+    "files": ["src/**/*", "assets/**/*", "package.json"],
+    "linux": { "target": "AppImage", "icon": "assets/icon.png", "category": "Utility" }
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  }
+}
