@@ -5,51 +5,136 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reel Poster</title>
 <meta name="description" content="Reel Poster is a desktop app for publishing your own short videos to your TikTok, Instagram, X, Bluesky and Truth Social accounts.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:title" content="Reel Poster">
+<meta property="og:description" content="Publish your short videos to all your accounts from one desktop app.">
+<meta property="og:image" content="https://paul-lupu.github.io/reel-poster/icon-1024.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#151515,#ececec);--mute:light-dark(#5a5a5a,#a8a8a8);--rule:light-dark(#e2e2e2,#2c2c2c);--acc:light-dark(#c2185b,#ff6fa3)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111114);--card:light-dark(#f6f6f8,#1a1a20);--ink:light-dark(#151515,#ececec);--mute:light-dark(#5a5a5a,#a8a8a8);--rule:light-dark(#e2e2e2,#2c2c2c);--acc:light-dark(#7c3aed,#a78bfa)}
 *{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter",system-ui,sans-serif;overflow-x:clip}
-main{max-width:720px;margin:0 auto;padding:56px 20px 80px}
-.logo{width:72px;height:72px;border-radius:18px;background:linear-gradient(135deg,#ff4f8b,#7c5cff);display:grid;place-items:center;margin-bottom:20px}
-.logo::after{content:"";border-left:26px solid #fff;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:8px}
-h1{font-size:44px;line-height:1.05;margin:0 0 12px;font-weight:800}
-.lead{font-size:20px;color:var(--mute);margin:0 0 36px}
-h2{font-size:21px;margin:36px 0 8px;padding-top:24px;border-top:1px solid var(--rule)}
-ol,ul{padding-left:22px}li{margin:4px 0}
 a{color:var(--acc)}
-footer{margin-top:48px;color:var(--mute);font-size:14px}
-footer a{margin-right:16px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+header .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand img{width:32px;height:32px;border-radius:8px}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:var(--mute);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1fr 1.3fr;gap:48px;align-items:center;padding:64px 0 56px}
+.hero .icon{width:88px;height:88px;border-radius:22px;margin-bottom:20px}
+h1{font-size:48px;line-height:1.05;margin:0 0 16px;font-weight:800;letter-spacing:-.02em}
+.lead{font-size:20px;color:var(--mute);margin:0 0 28px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;background:#7c3aed;color:#fff;font-weight:600;text-decoration:none;margin:0 10px 10px 0}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+.shot{width:100%;border-radius:12px;border:1px solid var(--rule);box-shadow:0 20px 50px rgba(0,0,0,.25);display:block}
+section{padding:56px 0;border-top:1px solid var(--rule)}
+h2{font-size:30px;margin:0 0 10px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 32px;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:22px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--mute);font-size:16px}
+.plats{display:flex;flex-wrap:wrap;gap:10px}
+.plat{padding:8px 16px;border-radius:999px;border:1px solid var(--rule);background:var(--card);font-weight:600}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:24px}
+.split + .split{margin-top:48px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.steps li{counter-increment:s;position:relative;padding-left:48px;margin:0 0 22px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:#7c3aed;color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+ol.steps b{display:block}
+details{border-bottom:1px solid var(--rule);padding:14px 0}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--mute);margin:10px 0 0}
+footer{border-top:1px solid var(--rule);padding:32px 0 48px;color:var(--mute);font-size:14px}
+footer .links a{margin-right:18px}
+@media (max-width:820px){.hero,.split{grid-template-columns:1fr}.grid{grid-template-columns:1fr}h1{font-size:38px}nav{display:none}}
 </style>
 </head>
 <body>
-<main>
-<div class="logo" aria-hidden="true"></div>
-<h1>Reel Poster</h1>
-<p class="lead">A desktop app for publishing your own short videos to your social media accounts from one place.</p>
+<header><div class="wrap">
+<a class="brand" href="./"><img src="icon.png" alt="">Reel Poster</a>
+<nav><a href="#features">Features</a><a href="#how">How it works</a><a href="#platforms">Platforms</a><a href="#faq">FAQ</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a></nav>
+</div></header>
 
-<h2>What it does</h2>
-<ul>
-<li>Connect your TikTok, Instagram, X, Bluesky and Truth Social accounts using each platform's official sign-in.</li>
-<li>Pick a video, write a caption (optionally a different one per platform) and choose which accounts to post to.</li>
-<li>Post right away or at a time you choose, and follow each upload's progress and result.</li>
-</ul>
+<main class="wrap">
+<div class="hero">
+<div>
+<img class="icon" src="icon.png" alt="Reel Poster app icon">
+<h1>Post your videos everywhere, from one app.</h1>
+<p class="lead">Reel Poster is a desktop app that publishes your own short videos to your TikTok, Instagram, X, Bluesky and Truth Social accounts, with one caption, one click and a clear record of every post.</p>
+<a class="btn" href="#get-started">Get started</a><a class="btn ghost" href="https://github.com/paul-lupu/reel-poster">Source code on GitHub</a>
+</div>
+<img class="shot" src="img/compose.png" alt="The New post screen: a video picker, a caption box and a list of connected accounts grouped by platform">
+</div>
 
+<section id="features">
+<h2>Features</h2>
+<p class="sub">Everything you need to publish a finished video to the accounts you own, without juggling five apps or moving files to your phone.</p>
+<div class="grid">
+<div class="card"><h3>Official sign-in</h3><p>Connect each account with the platform's own login page. Reel Poster never sees your passwords.</p></div>
+<div class="card"><h3>Many accounts</h3><p>Connect several accounts per platform and choose exactly which ones each video goes to.</p></div>
+<div class="card"><h3>Per-platform captions</h3><p>Write one caption, or tailor it per platform. Live character counters keep you inside each limit.</p></div>
+<div class="card"><h3>Scheduling</h3><p>Post right away or at a time you pick. Posts to several accounts on one platform can be spaced out over time.</p></div>
+<div class="card"><h3>Upload queue</h3><p>Follow every upload as it happens, open the published post with one click, and retry anything that failed.</p></div>
+<div class="card"><h3>Private by design</h3><p>Runs entirely on your computer. No servers, no analytics, and tokens are stored encrypted on your machine.</p></div>
+</div>
+</section>
+
+<section id="how">
 <h2>How it works</h2>
-<ol>
-<li>Sign in to each platform from the app and approve access.</li>
-<li>Choose a video and caption, and select your accounts.</li>
-<li>The app uploads the video through each platform's publishing API and shows a link to every published post.</li>
+<div class="split">
+<ol class="steps">
+<li><b>Connect your accounts</b>Open the Accounts tab and sign in to each platform. You approve exactly what Reel Poster may do, and you can disconnect at any time.</li>
+<li><b>Create a post</b>Choose a video from your computer, write your caption and tick the accounts to publish to.</li>
+<li><b>Publish and track</b>Reel Poster uploads the video through each platform's official publishing API and shows a link to every published post in the Queue.</li>
 </ol>
+<img class="shot" src="img/accounts.png" alt="The Accounts screen listing connected Instagram, TikTok and X accounts with Test and Remove buttons">
+</div>
+<div class="split">
+<div>
+<h3>Always know what happened</h3>
+<p class="sub" style="margin:0">The Queue shows each account's status: scheduled, uploading, posted or failed. Posted items link straight to the live post, and failed items show the platform's exact message with a Retry button.</p>
+</div>
+<img class="shot" src="img/queue.png" alt="The Queue screen showing a video posted to several accounts, with status, time and a link to each post">
+</div>
+</section>
 
-<h2>Your data</h2>
-<p>Reel Poster runs on your own computer. It has no servers and collects no analytics. Account tokens are stored locally and encrypted, and your videos are sent only to the platforms you post to.</p>
+<section id="platforms">
+<h2>Supported platforms</h2>
+<p class="sub">Reel Poster uses each platform's official API and sign-in where one is available.</p>
+<div class="plats"><span class="plat">TikTok</span><span class="plat">Instagram Reels</span><span class="plat">X</span><span class="plat">Bluesky</span><span class="plat">Truth Social</span></div>
+</section>
 
-<footer>
-<a href="terms/">Terms of service</a><a href="privacy/">Privacy policy</a>
-<p>Reel Poster is an independent tool and is not affiliated with or endorsed by TikTok, Meta, X, Bluesky or Truth Social.</p>
-</footer>
+<section id="get-started">
+<h2>Get started</h2>
+<p class="sub">Reel Poster is free and open source. It runs on Linux, macOS and Windows.</p>
+<ol class="steps">
+<li><b>Download the source</b>Get the code from <a href="https://github.com/paul-lupu/reel-poster">github.com/paul-lupu/reel-poster</a>.</li>
+<li><b>Install and launch</b>With Node.js installed, run <code>npm install</code> and then <code>npm start</code>. On Linux you can build a single-file AppImage with <code>npm run dist</code>.</li>
+<li><b>Connect and post</b>Add your accounts in the Accounts tab and publish your first video from New post.</li>
+</ol>
+</section>
+
+<section id="faq">
+<h2>Frequently asked questions</h2>
+<details><summary>Does Reel Poster store my passwords?</summary><p>No. You sign in on each platform's own page, and Reel Poster only receives an access token, which is stored encrypted on your computer.</p></details>
+<details><summary>Can it post to accounts I don't own?</summary><p>No. You can only connect accounts you can sign in to, and you are responsible for the content you publish under each platform's rules.</p></details>
+<details><summary>What video formats work?</summary><p>MP4 or MOV files in vertical 9:16 format work best. Each platform applies its own limits on length and file size.</p></details>
+<details><summary>Does the developer receive my videos or data?</summary><p>No. Videos go directly from your computer to the platforms you choose. See the <a href="privacy/">privacy policy</a> for details.</p></details>
+<details><summary>How do I disconnect an account?</summary><p>Click Remove next to the account in the Accounts tab. You can also revoke access from the platform's own app-permissions settings.</p></details>
+<details><summary>Where can I get help or report a problem?</summary><p>Open an issue on the <a href="https://github.com/paul-lupu/reel-poster/issues">GitHub issues page</a>.</p></details>
+</section>
 </main>
+
+<footer><div class="wrap">
+<p class="links"><a href="privacy/">Privacy policy</a><a href="terms/">Terms of service</a><a href="https://github.com/paul-lupu/reel-poster">GitHub</a></p>
+<p>Reel Poster is an independent tool and is not affiliated with or endorsed by TikTok, Meta, X, Bluesky or Truth Social.</p>
+</div></footer>
 </body>
 </html>
